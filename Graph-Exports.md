@@ -1,5 +1,22 @@
 # Graph Exports
 
+## Metamodel graph
+
+```bash
+emf-read \
+  --ecore /var/software/input/ISO20022.ecore \
+  --export-metamodel-mermaid /tmp/iso20022_metamodel.mmd
+```
+
+Add non-containment references:
+
+```bash
+emf-read \
+  --ecore /var/software/input/ISO20022.ecore \
+  --export-metamodel-mermaid /tmp/iso20022_metamodel.mmd \
+  --metamodel-include-references
+```
+
 ## Mermaid
 
 ```bash
