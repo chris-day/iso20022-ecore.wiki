@@ -27,5 +27,6 @@ emf-read \
   --instance /var/software/input/20250424_ISO20022_2013_eRepository.iso20022 \
   --export-instance /tmp/filtered.iso20022 \
   --include-classes BusinessComponent,BusinessAssociationEnd \
-  --exclude-classes BusinessProcess
+  --exclude-classes BusinessProcess \
+  --prune-strip-refs
 ```
