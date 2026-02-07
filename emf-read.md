@@ -81,6 +81,6 @@ emf-read \
 
 ## Related
 
-- [Filter Language](Filter-Language.md)
-- [Exports & Formats](Exports-and-Formats.md)
-- [Pruning & Dry-Run](Pruning-and-Dry-Run.md)
+- [Filter Language](Filter-Language)
+- [Exports & Formats](Exports-and-Formats)
+- [Pruning & Dry-Run](Pruning-and-Dry-Run)
