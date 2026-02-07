@@ -21,6 +21,8 @@ Dry-run reports:
 
 Use `--prune-include-supertypes` to keep the supertypes of included classes
 so inherited attributes remain visible in the pruned model view.
+Use `--prune-no-containers` to disable including containment ancestors (by default,
+the export keeps the containment chain to ensure a valid root structure).
 
 ## Export filtered instance
 
