@@ -27,12 +27,12 @@ The include list (what you specify):
 
 ```mermaid
 graph TD
-  BusinessComponent
-  BusinessElement
-  BusinessAssociationEnd
-  BusinessAssociation
-  BusinessAttribute
-  DataType
+  BusinessComponent[BusinessComponent]
+  BusinessElement[BusinessElement]
+  BusinessAssociationEnd[BusinessAssociationEnd]
+  BusinessAssociation[BusinessAssociation]
+  BusinessAttribute[BusinessAttribute]
+  DataType[DataType]
 ```
 
 With `--prune-include-supertypes`, these supertypes are also included to preserve inherited
@@ -40,13 +40,13 @@ attributes (e.g., `registrationStatus` from `RepositoryConcept`):
 
 ```mermaid
 graph TD
-  BusinessComponent --> TopLevelDictionaryEntry --> RepositoryConcept --> ModelEntity
-  BusinessComponent --> BusinessElementType --> RepositoryType --> RepositoryConcept
-  BusinessComponent --> BusinessConcept --> ModelEntity
-  BusinessAttribute --> BusinessElement --> Construct --> RepositoryConcept
-  BusinessAttribute --> BusinessElement --> Construct --> MultiplicityEntity
+  BusinessComponent[BusinessComponent] --> TopLevelDictionaryEntry[TopLevelDictionaryEntry] --> RepositoryConcept[RepositoryConcept] --> ModelEntity[ModelEntity]
+  BusinessComponent --> BusinessElementType[BusinessElementType] --> RepositoryType[RepositoryType] --> RepositoryConcept
+  BusinessComponent --> BusinessConcept[BusinessConcept] --> ModelEntity
+  BusinessAttribute[BusinessAttribute] --> BusinessElement[BusinessElement] --> Construct[Construct] --> RepositoryConcept
+  BusinessAttribute --> BusinessElement --> Construct --> MultiplicityEntity[MultiplicityEntity]
   BusinessElement --> BusinessConcept --> ModelEntity
-  DataType --> TopLevelDictionaryEntry
+  DataType[DataType] --> TopLevelDictionaryEntry
   DataType --> BusinessElementType
 ```
 
