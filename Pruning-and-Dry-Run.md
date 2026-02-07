@@ -2,6 +2,60 @@
 
 Pruning lets you keep or remove classes before exporting a new instance file.
 
+## Example: Conceptual pruning
+
+This example keeps only conceptual Business* classes and DataType, includes supertypes
+so inherited attributes are retained, and serializes default values (e.g.,
+`registrationStatus="Provisionally Registered"`). It also strips references to
+pruned classes and logs attribute defaults.
+
+```bash
+emf-read \
+  --ecore /var/software/input/ISO20022.ecore \
+  --instance /var/software/input/20250424_ISO20022_2013_eRepository.iso20022 \
+  --export-instance /tmp/iso20022_conceptual_pruned.iso20022.xml \
+  --include-classes BusinessComponent,BusinessElement,BusinessAssociationEnd,BusinessAssociation,BusinessAttribute,DataType \
+  --prune-include-supertypes \
+  --prune-serialize-defaults \
+  --prune-strip-refs \
+  --prune-debug-attrs
+```
+
+### What you specify vs what gets included
+
+The include list (what you specify):
+
+```mermaid
+graph TD
+  BusinessComponent
+  BusinessElement
+  BusinessAssociationEnd
+  BusinessAssociation
+  BusinessAttribute
+  DataType
+```
+
+With `--prune-include-supertypes`, these supertypes are also included to preserve inherited
+attributes (e.g., `registrationStatus` from `RepositoryConcept`):
+
+```mermaid
+graph TD
+  BusinessComponent --> TopLevelDictionaryEntry --> RepositoryConcept --> ModelEntity
+  BusinessComponent --> BusinessElementType --> RepositoryType --> RepositoryConcept
+  BusinessComponent --> BusinessConcept --> ModelEntity
+  BusinessAttribute --> BusinessElement --> Construct --> RepositoryConcept
+  BusinessAttribute --> BusinessElement --> Construct --> MultiplicityEntity
+  BusinessElement --> BusinessConcept --> ModelEntity
+  DataType --> TopLevelDictionaryEntry
+  DataType --> BusinessElementType
+```
+
+Notes:
+
+- `--prune-serialize-defaults` forces default values (including enum defaults) to appear in the output.
+- `--prune-strip-refs` removes references to pruned objects to keep the result consistent.
+- The output keeps the containment chain (Repository → DataDictionary → TopLevelDictionaryEntry) by default.
+
 ## Dry-run (metamodel only)
 
 ```bash

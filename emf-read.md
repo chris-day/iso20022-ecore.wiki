@@ -84,3 +84,4 @@ emf-read \
 - [Filter Language](Filter-Language)
 - [Exports & Formats](Exports-and-Formats)
 - [Pruning & Dry-Run](Pruning-and-Dry-Run)
+- [Conceptual Pruning Example](Pruning-and-Dry-Run#example-conceptual-pruning)

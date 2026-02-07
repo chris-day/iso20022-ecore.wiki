@@ -13,6 +13,7 @@
   - [Graph Exports](Graph-Exports)
   - [Path Exports](Path-Exports)
   - [Pruning & Dry-Run](Pruning-and-Dry-Run)
+  - [Conceptual Pruning Example](Pruning-and-Dry-Run#example-conceptual-pruning)
   - [Instance Grouping](Instance-Grouping)
 - xsd-enrich
   - [xsd-enrich CLI](xsd-enrich)

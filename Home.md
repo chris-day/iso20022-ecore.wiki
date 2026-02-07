@@ -37,6 +37,7 @@ If you're new, start with:
 - [Graph Exports](Graph-Exports)
 - [Path Exports](Path-Exports)
 - [Pruning & Dry-Run](Pruning-and-Dry-Run)
+- [Conceptual Pruning Example](Pruning-and-Dry-Run#example-conceptual-pruning)
 - [Instance Grouping](Instance-Grouping)
 - [Architecture](Architecture)
 - [Troubleshooting](Troubleshooting)
