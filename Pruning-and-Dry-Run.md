@@ -19,6 +19,9 @@ Dry-run reports:
 - pruned containment features
 - pruned reference features
 
+Use `--prune-include-supertypes` to keep the supertypes of included classes
+so inherited attributes remain visible in the pruned model view.
+
 ## Export filtered instance
 
 ```bash
@@ -28,5 +31,7 @@ emf-read \
   --export-instance /tmp/filtered.iso20022 \
   --include-classes BusinessComponent,BusinessAssociationEnd \
   --exclude-classes BusinessProcess \
-  --prune-strip-refs
+  --prune-include-supertypes \
+  --prune-strip-refs \
+  --prune-serialize-defaults
 ```
