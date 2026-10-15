@@ -18,6 +18,7 @@ emf-read \
   --prune-include-supertypes \
   --prune-serialize-defaults \
   --prune-strip-refs \
+  --prune-drop-refs associationDomain \
   --prune-debug-attrs
 ```
 
@@ -55,6 +56,31 @@ Notes:
 - `--prune-serialize-defaults` forces default values (including enum defaults) to appear in the output.
 - `--prune-strip-refs` removes references to pruned objects to keep the result consistent.
 - The output keeps the containment chain (Repository → DataDictionary → TopLevelDictionaryEntry) by default.
+
+## Omitting named references
+
+Export the conceptual resource while omitting `associationDomain`:
+
+```bash
+emf-read \
+  --ecore /var/software/input/ISO20022.ecore \
+  --instance /var/software/input/20250424_ISO20022_2013_eRepository.iso20022 \
+  --export-instance /tmp/iso20022_conceptual_pruned.iso20022.xml \
+  --include-classes BusinessComponent,BusinessElement,BusinessAssociationEnd,BusinessAssociation,BusinessAttribute,DataType \
+  --prune-include-supertypes \
+  --prune-serialize-defaults \
+  --prune-strip-refs \
+  --prune-drop-refs associationDomain
+```
+
+`--prune-drop-refs` accepts comma-separated non-containment reference names,
+matched on every exported object's class (including inherited references).
+It omits those features from XMI even when their targets are retained, without
+writing `xsi:nil` placeholders. `BusinessAssociationEnd` objects and their `type`
+references remain. Unlike `--prune-strip-refs`, this option selects references
+by name rather than by whether their target was pruned. Containment reference
+names are not supported. Reloading XMI may reconstruct omitted inverse references
+from their retained opposites; this is an export presentation option.
 
 ## Dry-run (metamodel only)
 
